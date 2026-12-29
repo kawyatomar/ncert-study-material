@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCERT Study Material - Notes & PDFs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .ad-banner {
+      background-color: #e5e7eb;
+      border: 1px dashed #9ca3af;
+      color: #6b7280;
+      text-align: center;
+      padding: 16px;
+      margin: 12px 0 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .search-box:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 4px solid #2563eb;
+    }
+
+    .card .badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-view,
+    .btn-download {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-view {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-download {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #6b7280;
+      padding: 24px 0;
+      display: none;
+    }
+
+    /* PDF Viewer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 900px;
+      height: 88vh;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .modal-close {
+      background: #374151;
+    }
+
+    .modal-body {
+      flex: 1;
+      background: #e5e7eb;
+      position: relative;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NCERT Study Material</h1>
+    <p>Free Chapter-wise Notes, PDFs & Practice Questions</p>
+  </header>
+
+  <main class="container">
+    <div class="ad-banner">Advertisement Space (Top Banner)</div>
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search by class, subject, or chapter..."
+      onkeyup="filterNotes()"
+    />
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setClassFilter('all', this)">All Classes</button>
+      <button class="filter-btn" onclick="setClassFilter('6', this)">Class 6</button>
+      <button class="filter-btn" onclick="setClassFilter('7', this)">Class 7</button>
+      <button class="filter-btn" onclick="setClassFilter('8', this)">Class 8</button>
+      <button class="filter-btn" onclick="setClassFilter('9', this)">Class 9</button>
+      <button class="filter-btn" onclick="setClassFilter('10', this)">Class 10</button>
+      <button class="filter-btn" onclick="setClassFilter('11', this)">Class 11</button>
+      <button class="filter-btn" onclick="setClassFilter('12', this)">Class 12</button>
+    </div>
+
+    <div class="grid" id="notesGrid">
+      <!-- Real-file pattern: upload your PDF to pdfs/class10-science-ch1.pdf in GitHub -->
+      <div class="card" data-class="10">
+        <div>
+          <span class="badge">Class 10 • Science</span>
+          <h2>Chapter 1: Chemical Reactions and Equations</h2>
+          <p>Short revision notes, balanced equations, and important board questions.</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 10 Science - Ch 1 Notes"
+            data-pdf="pdfs/class10-science-ch1.pdf"
+            data-demo="Class 10 Science - Ch 1: Chemical Reactions and Equations (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class10-science-ch1.pdf"
+            download="class10-science-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+
+      <div class="card" data-class="10">
+        <div>
+          <span class="badge">Class 10 • Hindi</span>
+          <h2>क्षितिज - पाठ 1: सूरदास के पद</h2>
+          <p>सरल हिंदी भावार्थ, शब्दार्थ और महत्वपूर्ण प्रश्नोत्तर।</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 10 Hindi - Surdas ke Pad"
+            data-pdf="pdfs/class10-hindi-ch1.pdf"
+            data-demo="Class 10 Hindi - Kshitij Ch 1: Surdas ke Pad (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class10-hindi-ch1.pdf"
+            download="class10-hindi-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+
+      <div class="card" data-class="12">
+        <div>
+          <span class="badge">Class 12 • Physics</span>
+          <h2>Chapter 1: Electric Charges and Fields</h2>
+          <p>Key formulas, derivations, and solved numericals for quick revision.</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 12 Physics - Ch 1 Notes"
+            data-pdf="pdfs/class12-physics-ch1.pdf"
+            data-demo="Class 12 Physics - Ch 1: Electric Charges and Fields (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class12-physics-ch1.pdf"
+            download="class12-physics-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+
+      <div class="card" data-class="9">
+        <div>
+          <span class="badge">Class 9 • Mathematics</span>
+          <h2>Chapter 1: Number Systems</h2>
+          <p>Step-by-step solved examples, definitions, and practice worksheet.</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 9 Maths - Number Systems"
+            data-pdf="pdfs/class9-maths-ch1.pdf"
+            data-demo="Class 9 Maths - Ch 1: Number Systems (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class9-maths-ch1.pdf"
+            download="class9-maths-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="no-results" id="noResults">No study material found matching your search.</p>
+
+    <div class="ad-banner">Advertisement Space (Bottom Banner)</div>
+  </main>
+
+  <!-- PDF Reader Modal -->
+  <div class="modal-backdrop" id="pdfModal" onclick="backdropClose(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="pdfTitle">PDF Viewer</div>
+        <div class="modal-controls">
+          <a id="pdfExternalLink" href="#" target="_blank" rel="noopener" class="modal-btn">Open Tab</a>
+          <button class="modal-btn modal-close" onclick="closePdfModal()">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" title="PDF Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 NCERT Study Material. All Rights Reserved.</p>
+    <p>Original notes are for personal study only. Redistribution or commercial reuse without permission is prohibited.</p>
+  </footer>
+
+  <script>
+    let currentClass = 'all';
+    let activeBlobUrl = null;
+
+    function setClassFilter(classNum, btn) {
+      currentClass = classNum;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterNotes();
+    }
+
+    function filterNotes() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardClass = card.getAttribute('data-class');
+        const text = card.innerText.toLowerCase();
+        const matchesClass = (currentClass === 'all' || cardClass === currentClass);
+        const matchesSearch = text.includes(query);
+
+        if (matchesClass && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Minimal valid single-page PDF generator for instant preview before real PDFs are uploaded
+    function createSamplePdfBlob(text) {
+      const safeText = text.replace(/[()\\]/g, '');
+      const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length ${safeText.length + 45} >> stream
+BT /F1 16 Tf 50 700 Td (${safeText}) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000340 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+410
+%%EOF`;
+      return new Blob([pdfContent], { type: 'application/pdf' });
+    }
+
+    async function resolvePdfUrl(pdfPath, demoText) {
+      try {
+        const res = await fetch(pdfPath, { method: 'HEAD' });
+        if (res.ok) return pdfPath;
+      } catch (_) {
+        // Offline / local preview or file not uploaded yet
+      }
+      if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+      activeBlobUrl = URL.createObjectURL(createSamplePdfBlob(demoText || 'NCERT Sample Notes'));
+      return activeBlobUrl;
+    }
+
+    async function openPdfFromButton(btn) {
+      const title = btn.getAttribute('data-title') || 'PDF Viewer';
+      const pdfPath = btn.getAttribute('data-pdf');
+      const demoText = btn.getAttribute('data-demo');
+      const url = await resolvePdfUrl(pdfPath, demoText);
+
+      document.getElementById('pdfTitle').textContent = title;
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfExternalLink').href = url;
+      document.getElementById('pdfModal').classList.add('open');
+    }
+
+    async function handleDownloadClick(event, link) {
+      const href = link.getAttribute('href');
+      try {
+        const res = await fetch(href, { method: 'HEAD' });
+        if (res.ok) return; // Real PDF exists; let browser download normally
+      } catch (_) {}
+
+      event.preventDefault();
+      const card = link.closest('.card');
+      const viewBtn = card ? card.querySelector('.btn-view') : null;
+      const demoText = viewBtn ? viewBtn.getAttribute('data-demo') : 'NCERT Sample Notes';
+      const blobUrl = URL.createObjectURL(createSamplePdfBlob(demoText));
+      const temp = document.createElement('a');
+      temp.href = blobUrl;
+      temp.download = link.getAttribute('download') || 'notes.pdf';
+      document.body.appendChild(temp);
+      temp.click();
+      temp.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdfModal').classList.remove('open');
+      document.getElementById('pdfFrame').src = '';
+    }
+
+    function backdropClose(event) {
+      if (event.target.id === 'pdfModal') closePdfModal();
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCERT Study Material - Notes & PDFs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .ad-banner {
+      background-color: #e5e7eb;
+      border: 1px dashed #9ca3af;
+      color: #6b7280;
+      text-align: center;
+      padding: 16px;
+      margin: 12px 0 18px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .search-box:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 4px solid #2563eb;
+    }
+
+    .card .badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-view,
+    .btn-download {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-view {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-download {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #6b7280;
+      padding: 24px 0;
+      display: none;
+    }
+
+    /* PDF Viewer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 900px;
+      height: 88vh;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .modal-close {
+      background: #374151;
+    }
+
+    .modal-body {
+      flex: 1;
+      background: #e5e7eb;
+      position: relative;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NCERT Study Material</h1>
+    <p>Free Chapter-wise Notes, PDFs & Practice Questions</p>
+  </header>
+
+  <main class="container">
+    <div class="ad-banner">Advertisement Space (Top Banner)</div>
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search by class, subject, or chapter..."
+      onkeyup="filterNotes()"
+    />
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setClassFilter('all', this)">All Classes</button>
+      <button class="filter-btn" onclick="setClassFilter('6', this)">Class 6</button>
+      <button class="filter-btn" onclick="setClassFilter('7', this)">Class 7</button>
+      <button class="filter-btn" onclick="setClassFilter('8', this)">Class 8</button>
+      <button class="filter-btn" onclick="setClassFilter('9', this)">Class 9</button>
+      <button class="filter-btn" onclick="setClassFilter('10', this)">Class 10</button>
+      <button class="filter-btn" onclick="setClassFilter('11', this)">Class 11</button>
+      <button class="filter-btn" onclick="setClassFilter('12', this)">Class 12</button>
+    </div>
+
+    <div class="grid" id="notesGrid">
+      <!-- Real-file pattern: upload your PDF to pdfs/class10-science-ch1.pdf in GitHub -->
+      <div class="card" data-class="10">
+        <div>
+          <span class="badge">Class 10 • Science</span>
+          <h2>Chapter 1: Chemical Reactions and Equations</h2>
+          <p>Short revision notes, balanced equations, and important board questions.</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 10 Science - Ch 1 Notes"
+            data-pdf="pdfs/class10-science-ch1.pdf"
+            data-demo="Class 10 Science - Ch 1: Chemical Reactions and Equations (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class10-science-ch1.pdf"
+            download="class10-science-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+
+      <div class="card" data-class="10">
+        <div>
+          <span class="badge">Class 10 • Hindi</span>
+          <h2>क्षितिज - पाठ 1: सूरदास के पद</h2>
+          <p>सरल हिंदी भावार्थ, शब्दार्थ और महत्वपूर्ण प्रश्नोत्तर।</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 10 Hindi - Surdas ke Pad"
+            data-pdf="pdfs/class10-hindi-ch1.pdf"
+            data-demo="Class 10 Hindi - Kshitij Ch 1: Surdas ke Pad (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class10-hindi-ch1.pdf"
+            download="class10-hindi-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+
+      <div class="card" data-class="12">
+        <div>
+          <span class="badge">Class 12 • Physics</span>
+          <h2>Chapter 1: Electric Charges and Fields</h2>
+          <p>Key formulas, derivations, and solved numericals for quick revision.</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 12 Physics - Ch 1 Notes"
+            data-pdf="pdfs/class12-physics-ch1.pdf"
+            data-demo="Class 12 Physics - Ch 1: Electric Charges and Fields (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class12-physics-ch1.pdf"
+            download="class12-physics-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+
+      <div class="card" data-class="9">
+        <div>
+          <span class="badge">Class 9 • Mathematics</span>
+          <h2>Chapter 1: Number Systems</h2>
+          <p>Step-by-step solved examples, definitions, and practice worksheet.</p>
+        </div>
+        <div class="card-actions">
+          <button
+            class="btn-view"
+            data-title="Class 9 Maths - Number Systems"
+            data-pdf="pdfs/class9-maths-ch1.pdf"
+            data-demo="Class 9 Maths - Ch 1: Number Systems (Sample Notes)"
+            onclick="openPdfFromButton(this)"
+          >View PDF</button>
+          <a
+            href="pdfs/class9-maths-ch1.pdf"
+            download="class9-maths-ch1.pdf"
+            class="btn-download"
+            onclick="handleDownloadClick(event, this)"
+          >Download</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="no-results" id="noResults">No study material found matching your search.</p>
+
+    <div class="ad-banner">Advertisement Space (Bottom Banner)</div>
+  </main>
+
+  <!-- PDF Reader Modal -->
+  <div class="modal-backdrop" id="pdfModal" onclick="backdropClose(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="pdfTitle">PDF Viewer</div>
+        <div class="modal-controls">
+          <a id="pdfExternalLink" href="#" target="_blank" rel="noopener" class="modal-btn">Open Tab</a>
+          <button class="modal-btn modal-close" onclick="closePdfModal()">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" title="PDF Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 NCERT Study Material. All Rights Reserved.</p>
+    <p>Original notes are for personal study only. Redistribution or commercial reuse without permission is prohibited.</p>
+  </footer>
+
+  <script>
+    let currentClass = 'all';
+    let activeBlobUrl = null;
+
+    function setClassFilter(classNum, btn) {
+      currentClass = classNum;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterNotes();
+    }
+
+    function filterNotes() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardClass = card.getAttribute('data-class');
+        const text = card.innerText.toLowerCase();
+        const matchesClass = (currentClass === 'all' || cardClass === currentClass);
+        const matchesSearch = text.includes(query);
+
+        if (matchesClass && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Minimal valid single-page PDF generator for instant preview before real PDFs are uploaded
+    function createSamplePdfBlob(text) {
+      const safeText = text.replace(/[()\\]/g, '');
+      const pdfContent = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length ${safeText.length + 45} >> stream
+BT /F1 16 Tf 50 700 Td (${safeText}) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000340 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+410
+%%EOF`;
+      return new Blob([pdfContent], { type: 'application/pdf' });
+    }
+
+    async function resolvePdfUrl(pdfPath, demoText) {
+      try {
+        const res = await fetch(pdfPath, { method: 'HEAD' });
+        if (res.ok) return pdfPath;
+      } catch (_) {
+        // Offline / local preview or file not uploaded yet
+      }
+      if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+      activeBlobUrl = URL.createObjectURL(createSamplePdfBlob(demoText || 'NCERT Sample Notes'));
+      return activeBlobUrl;
+    }
+
+    async function openPdfFromButton(btn) {
+      const title = btn.getAttribute('data-title') || 'PDF Viewer';
+      const pdfPath = btn.getAttribute('data-pdf');
+      const demoText = btn.getAttribute('data-demo');
+      const url = await resolvePdfUrl(pdfPath, demoText);
+
+      document.getElementById('pdfTitle').textContent = title;
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfExternalLink').href = url;
+      document.getElementById('pdfModal').classList.add('open');
+    }
+
+    async function handleDownloadClick(event, link) {
+      const href = link.getAttribute('href');
+      try {
+        const res = await fetch(href, { method: 'HEAD' });
+        if (res.ok) return; // Real PDF exists; let browser download normally
+      } catch (_) {}
+
+      event.preventDefault();
+      const card = link.closest('.card');
+      const viewBtn = card ? card.querySelector('.btn-view') : null;
+      const demoText = viewBtn ? viewBtn.getAttribute('data-demo') : 'NCERT Sample Notes';
+      const blobUrl = URL.createObjectURL(createSamplePdfBlob(demoText));
+      const temp = document.createElement('a');
+      temp.href = blobUrl;
+      temp.download = link.getAttribute('download') || 'notes.pdf';
+      document.body.appendChild(temp);
+      temp.click();
+      temp.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdfModal').classList.remove('open');
+      document.getElementById('pdfFrame').src = '';
+    }
+
+    function backdropClose(event) {
+      if (event.target.id === 'pdfModal') closePdfModal();
+    }
+  </script>
+</body>
+</html>
